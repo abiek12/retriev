@@ -35,6 +35,10 @@ const envSchema = z.object({
   REDIS_URL: z.string().min(1),
 
   ENCRYPTION_KEY: z.string().min(1),
+
+  CLOUDFLARE_QUEUE_ID: z.string().min(1),
+  CLOUDFLARE_QUEUE_API_TOKEN: z.string().min(1),
+  CLOUDFLARE_ACCOUNT_ID: z.string().min(1),
 });
 
 const parsedEnv = envSchema.safeParse(process.env);
@@ -101,6 +105,11 @@ export const env = {
 
   // Encryption
   encryptionKey: values.ENCRYPTION_KEY,
+
+  // Cloudflare
+  cloudflareAccountId: values.CLOUDFLARE_ACCOUNT_ID,
+  cloudflareQueueApiToken: values.CLOUDFLARE_QUEUE_API_TOKEN,
+  cloudflareQueueId: values.CLOUDFLARE_QUEUE_ID,
 };
 
 export type Env = typeof env;
