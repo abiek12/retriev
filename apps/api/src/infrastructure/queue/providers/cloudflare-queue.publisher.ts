@@ -19,7 +19,10 @@ class CloudflareQueueProvider implements IQueueProvider<unknown> {
           "Content-Type": "application/json",
           Authorization: `Bearer ${env.cloudflareQueueApiToken}`,
         },
-        body: JSON.stringify(message),
+        body: JSON.stringify({
+          body: message,
+          content_type: "json",
+        }),
       });
 
       if (!response.ok) {
@@ -28,8 +31,16 @@ class CloudflareQueueProvider implements IQueueProvider<unknown> {
         throw new Error("Failed to publish message to Cloudflare Queue");
       }
 
-      const data = await response.json();
-      this.logger.info(data);
+      const data: unknown = await response.json();
+      if (
+        !data ||
+        typeof data !== "object" ||
+        !("success" in data) ||
+        data.success !== true
+      ) {
+        throw new Error("Cloudflare did not confirm queue message acceptance");
+      }
+      this.logger.info("Published message to Cloudflare Queue");
     } catch (error) {
       this.logger.error(error);
       throw new Error("Failed to publish message to Cloudflare Queue");

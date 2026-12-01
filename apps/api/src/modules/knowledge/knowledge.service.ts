@@ -6,6 +6,7 @@ import {
   KnowledgeListRequestDto,
   KnowledgeListResponseDto,
   KnowledgeResponseDto,
+  knowledgeIngestionJobSchema,
   UpdateKnowledgeRequestDto,
   UpdateKnowledgeResponseDto,
 } from "@repo/shared";
@@ -24,16 +25,23 @@ import {
   CACHE_DETAIL_API_TTL,
   CACHE_LIST_API_TTL,
 } from "@/common/constants/app.constants";
+import { IQueueProvider } from "@/infrastructure/queue";
 
 class KnowledgeService
   extends BaseService<IKnowledgeRepository>
   implements IKnowledgeService
 {
   private cacheProvider: ICacheProvider;
+  private queueProvider: IQueueProvider;
 
-  constructor(repository: IKnowledgeRepository, cacheProvider: ICacheProvider) {
+  constructor(
+    repository: IKnowledgeRepository,
+    cacheProvider: ICacheProvider,
+    queueProvider: IQueueProvider,
+  ) {
     super(repository);
     this.cacheProvider = cacheProvider;
+    this.queueProvider = queueProvider;
   }
 
   create = async (
@@ -87,7 +95,20 @@ class KnowledgeService
 
     // 3. Publish message to queue
     try {
+      const queueMessage = knowledgeIngestionJobSchema.parse({
+        jobId: crypto.randomUUID(),
+        version: 1,
+        type: "knowledge.ingest",
+        createdAt: new Date().toISOString(),
+        data: {
+          knowledgeBaseId: returnData.id,
+          userId,
+        },
+      });
       // publish message
+      await this.queueProvider.publish(queueMessage);
+
+      logger.info(`Queued knowledge for processing: ${queueMessage.jobId}`);
     } catch (error) {
       // Failed to queue knowledge for processing
       await this.repository.updateStatus(

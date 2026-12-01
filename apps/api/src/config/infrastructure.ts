@@ -9,6 +9,7 @@ import {
   VectorStoreProvider,
 } from "../infrastructure/vector-store";
 import { CacheProvider } from "@/infrastructure/cache/types/cache.enum";
+import { QueueFactory, QueueProviders } from "@/infrastructure/queue";
 
 export const createInfrastructure = () => {
   const embeddingProvider = EmbeddingFactory.getInstance(
@@ -26,10 +27,13 @@ export const createInfrastructure = () => {
     vectorStoreProvider,
   );
 
+  const queueProvider = QueueFactory.getInstance(QueueProviders.CLOUDFLARE);
+
   return {
     embeddingProvider,
     vectorStoreProvider,
     toolRegistry,
     cacheProvider,
+    queueProvider,
   };
 };
