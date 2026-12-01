@@ -78,7 +78,18 @@ function FormTextField<T extends FieldValues>({
           <Field>
             <FieldLabel htmlFor={props.id}>{label}</FieldLabel>
             {multiline ? (
-              <Textarea {...props} rows={name === "content" ? 8 : undefined} />
+              <Textarea
+                {...props}
+                rows={name === "content" ? 8 : undefined}
+                className={
+                  name === "content"
+                    ? "h-48 resize-none overflow-y-auto"
+                    : undefined
+                }
+                style={
+                  name === "content" ? { fieldSizing: "fixed" } : undefined
+                }
+              />
             ) : (
               <Input {...props} type={name === "url" ? "url" : "text"} />
             )}
