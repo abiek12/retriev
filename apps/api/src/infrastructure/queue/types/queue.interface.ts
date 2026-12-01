@@ -1,3 +1,3 @@
-export interface IQueuePublisher<T> {
+export interface IQueueProvider<T> {
   publish(message: T): Promise<void>;
 }
