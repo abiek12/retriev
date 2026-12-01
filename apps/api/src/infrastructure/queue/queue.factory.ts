@@ -17,5 +17,7 @@ export class QueueFactory {
       default:
         throw new Error("Unsupported queue provider!");
     }
+
+    return this.instance;
   }
 }
