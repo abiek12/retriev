@@ -1,7 +1,7 @@
 import { QueueMessage } from "@repo/shared";
 import { IQueueProvider } from "../types/queue.interface";
 
-class CloudflareQueueProvider implements IQueueProvider<QueueMessage> {
+class CloudflareQueueProvider implements IQueueProvider<unknown> {
   constructor() {}
 
   async publish(message: QueueMessage): Promise<void> {

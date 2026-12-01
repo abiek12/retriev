@@ -3,8 +3,8 @@ import z from "zod";
 export const queueMessageSchema = z.object({
   jobId: z.uuid(),
   version: z.literal(1),
-  type: z.literal("knowledge.ingest"),
-  createdAt: z.date(),
+  type: z.string().min(1),
+  createdAt: z.iso.datetime(),
   data: z.unknown(),
 });
 
