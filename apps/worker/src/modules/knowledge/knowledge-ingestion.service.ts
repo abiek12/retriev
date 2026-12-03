@@ -1,11 +1,23 @@
 import { KnowledgeIngestionJob } from "@repo/shared";
 import { IKnowledgeIngestion } from "./types/knowledge-ingestion.interface";
+import { IKnowledgeRepository } from "@repo/database";
+import { logger } from "../../common/utils/logger.util";
 
 class KnowledgeIngestionService implements IKnowledgeIngestion {
-  constructor() {}
+  constructor(private readonly repository: IKnowledgeRepository) {}
 
-  process(job: KnowledgeIngestionJob): Promise<void> {
+  async process(job: KnowledgeIngestionJob): Promise<void> {
     // 1. Validate knowledge base
+    const { knowledgeBaseId, userId } = job.data;
+    const existingKnowledgeBase = await this.repository.findById(
+      knowledgeBaseId,
+      userId,
+    );
+
+    if (!existingKnowledgeBase) {
+      logger.error(`Knowledge base not found: ${knowledgeBaseId}`);
+      throw new Error("Knowledge base not found");
+    }
 
     // 2. Switch to the appropriate knowledge ingestion strategy
 

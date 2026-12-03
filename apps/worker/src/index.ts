@@ -1,6 +1,8 @@
 import { Hono } from "hono";
 import { knowledgeIngestionJobSchema } from "@repo/shared";
 import { consumeQueue } from "./consumers/queue.consumer";
+import { createEnv } from "./config/env";
+import { createWorkerDatabase } from "./infrastructure/database";
 
 const app = new Hono<{ Bindings: CloudflareBindings }>();
 
@@ -28,7 +30,14 @@ app.post("/test-queue", async (c) => {
 export default {
   fetch: app.fetch,
 
-  async queue(batch: MessageBatch) {
-    await consumeQueue(batch);
+  async queue(batch: MessageBatch, bindings: CloudflareBindings) {
+    const env = createEnv(bindings);
+    const { db, client } = createWorkerDatabase(env);
+
+    try {
+      await consumeQueue(batch, db);
+    } finally {
+      await client.end();
+    }
   },
 };

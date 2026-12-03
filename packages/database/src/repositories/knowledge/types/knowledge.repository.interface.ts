@@ -37,9 +37,3 @@ export interface IKnowledgeRepository extends IBaseRepository {
     message?: string,
   ) => Promise<Pick<Knowledge, "id"> | null>;
 }
-
-// The ingestion service needs only these operations, not the entire CRUD API.
-export type IKnowledgeIngestionRepository = Pick<
-  IKnowledgeRepository,
-  "findById" | "updateStatus"
->;

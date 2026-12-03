@@ -15,7 +15,7 @@ import type {
   IKnowledgeRepository,
   Knowledge,
   KnowledgeDetails,
-} from "@repo/database/repositories";
+} from "@repo/database";
 import type { IKnowledgeService } from "./types";
 import { HTTPException } from "hono/http-exception";
 import { logger } from "@/common/utils";
