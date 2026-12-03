@@ -3,7 +3,7 @@
   "name": "worker",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-03",
-  "queue": {
+  "queues": {
     "consumers": [
       {
         "queue": "retriev",
