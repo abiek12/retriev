@@ -104,6 +104,7 @@
     "apps/worker": {
       "name": "worker",
       "dependencies": {
+        "@repo/shared": "workspace:*",
         "hono": "^4.13.16",
       },
       "devDependencies": {
