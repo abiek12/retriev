@@ -15,14 +15,19 @@ class KnowledgeIngestionService implements IKnowledgeIngestion {
     );
 
     if (!existingKnowledgeBase) {
-      logger.error(`Knowledge base not found: ${knowledgeBaseId}`);
-      throw new Error("Knowledge base not found");
+      logger.error(`Knowledge base (${knowledgeBaseId}) not found: Skipping!`);
+      return;
     }
 
     // 2. Check whether this job needs processing.
     //    Skip deleted records and jobs that have already completed.
+    if (existingKnowledgeBase.knowledge.status === "ready") {
+      logger.error("Knowledge base is already ready: Skipping!");
+      return;
+    }
 
     // 3. Update status to "processing" and clear the previous error.
+    await this.repository.updateStatus(knowledgeBaseId, userId, "processing");
 
     // 4. Select the loader based on the knowledge type.
     //    Text: use source.content. File: download and extract its text.
