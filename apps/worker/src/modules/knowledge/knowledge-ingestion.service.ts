@@ -7,7 +7,7 @@ class KnowledgeIngestionService implements IKnowledgeIngestion {
   constructor(private readonly repository: IKnowledgeRepository) {}
 
   async process(job: KnowledgeIngestionJob): Promise<void> {
-    // 1. Validate knowledge base
+    // 1. Fetch the knowledge base and its source using knowledgeBaseId + userId.
     const { knowledgeBaseId, userId } = job.data;
     const existingKnowledgeBase = await this.repository.findById(
       knowledgeBaseId,
@@ -19,19 +19,30 @@ class KnowledgeIngestionService implements IKnowledgeIngestion {
       throw new Error("Knowledge base not found");
     }
 
-    // 2. Switch to the appropriate knowledge ingestion strategy
+    // 2. Check whether this job needs processing.
+    //    Skip deleted records and jobs that have already completed.
 
-    // 3. Split the knowledge ingestion job into smaller chunks
+    // 3. Update status to "processing" and clear the previous error.
 
-    // 4. Process each chunk
+    // 4. Select the loader based on the knowledge type.
+    //    Text: use source.content. File: download and extract its text.
 
-    // 5. Embed the processed chunks
+    // 5. Normalize the extracted text and reject empty content.
 
-    // 6. Store the embeddings in the vector store
+    // 6. Split the text into chunks with overlap and attach metadata.
 
-    // 7. Update the knowledge base status
+    // 7. Generate embeddings in batches.
 
-    // 8. Return the updated knowledge base status
+    // 8. Upsert vectors using deterministic IDs so retries do not duplicate them.
+    //    Include userId, knowledgeBaseId, chunkIndex, and chunk text in metadata.
+
+    // 9. Update status to "ready" only after all vectors are stored successfully.
+
+    // 10. Invalidate cached knowledge detail and list responses.
+
+    // On failure: record the error and rethrow retryable failures to the consumer.
+    // Mark permanently failed jobs as "failed" when retries are exhausted.
+    // The consumer acknowledges the message after process() succeeds.
 
     console.log(job);
     return Promise.resolve();
