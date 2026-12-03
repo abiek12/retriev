@@ -1,0 +1,10 @@
+{
+  "jobId": "f0c885c8-23cd-4c74-90ce-ce189d125847",
+  "version": 1,
+  "type": "knowledge.ingest",
+  "createdAt": "2026-12-03T00:00:00.000Z",
+  "data": {
+    "knowledgeBaseId": "84423540-b225-4088-b38c-a398ea84013d",
+    "userId": "9b334d13-23af-4bc1-af12-7c0df7fe857c"
+  }
+}

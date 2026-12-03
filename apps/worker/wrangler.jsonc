@@ -3,7 +3,16 @@
   "name": "worker",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-03",
+  "vars": {
+    "LOCAL_QUEUE_TESTING": "false",
+  },
   "queues": {
+    "producers": [
+      {
+        "queue": "retriev",
+        "binding": "TEST_QUEUE",
+      },
+    ],
     "consumers": [
       {
         "queue": "retriev",
