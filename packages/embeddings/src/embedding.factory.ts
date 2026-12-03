@@ -1,22 +1,21 @@
-import { IEmbeddingsProvider } from "./types/embedding.interface";
+import type {
+  EmbeddingConfig,
+  IEmbeddingsProvider,
+} from "./types/embedding.interface";
 import { EmbeddingProvider } from "./types/embedding.enum";
 import OpenAIEmbeddingProvider from "./providers/openai-embedding.provider";
 
 export class EmbeddingFactory {
-  private static instance: IEmbeddingsProvider;
-
-  static getInstance(provider: EmbeddingProvider) {
-    if (this.instance) return this.instance;
-
+  static create(
+    provider: EmbeddingProvider,
+    config: EmbeddingConfig,
+  ): IEmbeddingsProvider {
     switch (provider) {
       case EmbeddingProvider.OPENAI:
-        this.instance = new OpenAIEmbeddingProvider();
-        break;
+        return new OpenAIEmbeddingProvider(config);
 
       default:
         throw new Error("Unsupported embedding provider");
     }
-
-    return this.instance;
   }
 }

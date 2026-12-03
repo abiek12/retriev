@@ -1,5 +1,5 @@
-import { FileType } from "../../../common/enums/file-type.enum";
-import { IFileLoader } from "./types/loader.interface";
+import { FileType } from "./types/file-type.enum";
+import type { IFileLoader } from "./types/loader.interface";
 import { PdfLoader } from "./providers/pdf-loader.provider";
 import { TextLoader } from "./providers/text-loader.provider";
 

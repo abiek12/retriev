@@ -1,8 +1,6 @@
+import { env } from "./env";
 import { CacheFactory } from "@/infrastructure/cache/cache.factory";
-import {
-  EmbeddingFactory,
-  EmbeddingProvider,
-} from "../infrastructure/embeddings";
+import { EmbeddingFactory, EmbeddingProvider } from "@repo/embeddings";
 import { createToolRegistry } from "../infrastructure/tools";
 import {
   VectorStoreFactory,
@@ -12,9 +10,10 @@ import { CacheProvider } from "@/infrastructure/cache/types/cache.enum";
 import { QueueFactory, QueueProviders } from "@/infrastructure/queue";
 
 export const createInfrastructure = () => {
-  const embeddingProvider = EmbeddingFactory.getInstance(
-    EmbeddingProvider.OPENAI,
-  );
+  const embeddingProvider = EmbeddingFactory.create(EmbeddingProvider.OPENAI, {
+    apiKey: env.openAiApiKey,
+    model: env.embeddingModel,
+  });
 
   const vectorStoreProvider = VectorStoreFactory.getInstance(
     VectorStoreProvider.PINECONE,

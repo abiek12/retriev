@@ -1,13 +1,19 @@
-import { IEmbeddingsProvider } from "../types/embedding.interface";
+import type {
+  EmbeddingConfig,
+  IEmbeddingsProvider,
+} from "../types/embedding.interface";
 import OpenAI from "openai";
-import { env } from "../../../config/env";
 
 class OpenAIEmbeddingProvider implements IEmbeddingsProvider {
-  private openai = new OpenAI();
+  private readonly openai: OpenAI;
+
+  constructor(private readonly config: EmbeddingConfig) {
+    this.openai = new OpenAI({ apiKey: config.apiKey });
+  }
 
   async embedChunk(text: string): Promise<number[]> {
     const response = await this.openai.embeddings.create({
-      model: env.embeddingModel,
+      model: this.config.model,
       input: text,
       encoding_format: "float",
     });
@@ -15,9 +21,11 @@ class OpenAIEmbeddingProvider implements IEmbeddingsProvider {
     return response.data[0].embedding;
   }
 
-  async embedChunks(chunks: string[]): Promise<any[]> {
+  async embedChunks(chunks: string[]): Promise<number[][]> {
+    if (chunks.length === 0) return [];
+
     const response = await this.openai.embeddings.create({
-      model: env.embeddingModel,
+      model: this.config.model,
       input: chunks,
       encoding_format: "float",
     });

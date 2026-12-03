@@ -8,6 +8,8 @@
   },
   "dependencies": {
     "@repo/database": "workspace:*",
+    "@repo/embeddings": "workspace:*",
+    "@repo/prepare": "workspace:*",
     "@repo/shared": "workspace:*",
     "drizzle-orm": "1.0.0-rc.4",
     "hono": "4.13.23"

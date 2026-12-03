@@ -1,4 +1,4 @@
-import { IEmbeddingsProvider } from "../embeddings";
+import type { IEmbeddingsProvider } from "@repo/embeddings";
 import { IVectorStore } from "../vector-store";
 import { ITool } from "./types/tool.interface";
 

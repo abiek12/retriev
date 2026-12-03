@@ -1,4 +1,4 @@
-import { IEmbeddingsProvider } from "../embeddings";
+import type { IEmbeddingsProvider } from "@repo/embeddings";
 import { IVectorStore } from "../vector-store";
 import { RagSearchTool } from "./rag-search.tool";
 import { ToolRegistry } from "./tool.registry";
