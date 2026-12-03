@@ -11,12 +11,12 @@ import {
   UpdateKnowledgeResponseDto,
 } from "@repo/shared";
 import { BaseService } from "../../core/services";
-import {
+import type {
   IKnowledgeRepository,
-  IKnowledgeService,
   Knowledge,
   KnowledgeDetails,
-} from "./types";
+} from "@repo/database/repositories";
+import type { IKnowledgeService } from "./types";
 import { HTTPException } from "hono/http-exception";
 import { logger } from "@/common/utils";
 import { ICacheProvider } from "@/infrastructure/cache/types/cache.interface";

@@ -1,7 +1,7 @@
 import { createInfrastructure } from "@/config/infrastructure";
 import { db } from "../../infrastructure/database";
 import KnowledgeController from "./knowledge.controller";
-import KnowledgeRepository from "./knowledge.repository";
+import { KnowledgeRepository } from "@repo/database/repositories";
 import KnowledgeService from "./knowledge.service";
 
 // Infra

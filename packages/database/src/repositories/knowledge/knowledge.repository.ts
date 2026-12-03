@@ -1,23 +1,23 @@
-import { fileSource, knowledgeBase, textSource } from "@repo/database";
-import { BaseRepository } from "../../core/repositories";
+import { fileSource, knowledgeBase, textSource } from "../../schema";
+import { BaseRepository } from "../base";
 import type {
-  IKnowledgeRepository,
   Knowledge,
   KnowledgeBaseStatus,
   KnowledgeDetails,
   KnowledgeListResult,
+  KnowledgeListQuery,
   NewTextKnowledge,
   UpdateKnowledge,
-} from "./types";
-import type { KnowledgeListRequestDto } from "@repo/shared";
+} from "./types/knowledge.types";
+import type { IKnowledgeRepository } from "./types/knowledge.repository.interface";
 import { and, count, desc, eq, ilike } from "drizzle-orm";
 
-class KnowledgeRepository
+export class KnowledgeRepository
   extends BaseRepository
   implements IKnowledgeRepository
 {
   createText = async (payload: NewTextKnowledge): Promise<Knowledge> => {
-    return this.database.transaction(async (tx) => {
+    return this.db.transaction(async (tx) => {
       const [newKnowledgeBase] = await tx
         .insert(knowledgeBase)
         .values({
@@ -43,7 +43,7 @@ class KnowledgeRepository
 
   findMany = async (
     userId: string,
-    query: KnowledgeListRequestDto,
+    query: KnowledgeListQuery,
   ): Promise<KnowledgeListResult> => {
     const { page, limit, search, type, status } = query;
     const offset = (page - 1) * limit;
@@ -62,8 +62,8 @@ class KnowledgeRepository
     const where = and(...conditions);
 
     const [recordCount, records] = await Promise.all([
-      this.database.select({ total: count() }).from(knowledgeBase).where(where),
-      this.database
+      this.db.select({ total: count() }).from(knowledgeBase).where(where),
+      this.db
         .select()
         .from(knowledgeBase)
         .where(where)
@@ -82,7 +82,7 @@ class KnowledgeRepository
     id: string,
     userId: string,
   ): Promise<KnowledgeDetails | null> => {
-    const [knowledge] = await this.database
+    const [knowledge] = await this.db
       .select()
       .from(knowledgeBase)
       .where(and(eq(knowledgeBase.id, id), eq(knowledgeBase.userId, userId)))
@@ -94,7 +94,7 @@ class KnowledgeRepository
 
     switch (knowledge.type) {
       case "text": {
-        const [source] = await this.database
+        const [source] = await this.db
           .select()
           .from(textSource)
           .where(eq(textSource.knowledgeBaseId, knowledge.id))
@@ -108,7 +108,7 @@ class KnowledgeRepository
       }
 
       case "file": {
-        const [source] = await this.database
+        const [source] = await this.db
           .select()
           .from(fileSource)
           .where(eq(fileSource.knowledgeBaseId, knowledge.id))
@@ -159,7 +159,8 @@ class KnowledgeRepository
       .update(knowledgeBase)
       .set({
         status,
-        errorMessage: message ?? "",
+        errorMessage: status === "failed" ? (message ?? null) : null,
+        updatedAt: new Date(),
       })
       .where(and(eq(knowledgeBase.id, id), eq(knowledgeBase.userId, userId)))
       .returning({ id: knowledgeBase.id });

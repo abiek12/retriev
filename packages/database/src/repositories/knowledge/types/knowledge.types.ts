@@ -1,9 +1,9 @@
-import {
+import type {
   fileSource,
   knowledgeBase,
   knowledgeBaseStatusEnum,
   textSource,
-} from "@repo/database";
+} from "../../../schema";
 import type {
   InferEnum,
   InferInsertModel,
@@ -40,3 +40,11 @@ export type KnowledgeDetails =
     };
 
 export type KnowledgeBaseStatus = InferEnum<typeof knowledgeBaseStatusEnum>;
+
+export type KnowledgeListQuery = {
+  page: number;
+  limit: number;
+  search?: string;
+  type?: Knowledge["type"];
+  status?: KnowledgeBaseStatus;
+};

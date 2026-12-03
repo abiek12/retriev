@@ -1,10 +1,10 @@
-import { KnowledgeListRequestDto } from "@repo/shared";
-import type { IBaseRepository } from "../../../core/repositories";
-import {
+import type { IBaseRepository } from "../../base";
+import type {
   Knowledge,
   KnowledgeBaseStatus,
   KnowledgeDetails,
   KnowledgeListResult,
+  KnowledgeListQuery,
   NewTextKnowledge,
   UpdateKnowledge,
 } from "./knowledge.types";
@@ -14,7 +14,7 @@ export interface IKnowledgeRepository extends IBaseRepository {
 
   findMany: (
     userId: string,
-    query: KnowledgeListRequestDto,
+    query: KnowledgeListQuery,
   ) => Promise<KnowledgeListResult>;
 
   findById: (id: string, userId: string) => Promise<KnowledgeDetails | null>;
@@ -37,3 +37,9 @@ export interface IKnowledgeRepository extends IBaseRepository {
     message?: string,
   ) => Promise<Pick<Knowledge, "id"> | null>;
 }
+
+// The ingestion service needs only these operations, not the entire CRUD API.
+export type IKnowledgeIngestionRepository = Pick<
+  IKnowledgeRepository,
+  "findById" | "updateStatus"
+>;
