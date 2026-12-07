@@ -1,10 +1,10 @@
 import { FileType } from "./types/file-type.enum";
-import type { IFileLoader } from "./types/loader.interface";
+import type { IFileLoader, IFileLoaderFactory } from "./types/loader.interface";
 import { PdfLoader } from "./providers/pdf-loader.provider";
 import { TextLoader } from "./providers/text-loader.provider";
 
-export class filePrepareFactory {
-  static createFileLoader(type: FileType): IFileLoader {
+export class FilePrepareFactory implements IFileLoaderFactory {
+  createFileLoader(type: FileType): IFileLoader {
     switch (type) {
       case FileType.PDF:
         return new PdfLoader();

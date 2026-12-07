@@ -2,10 +2,15 @@ import { knowledgeIngestionJobSchema } from "@repo/shared";
 import { logger } from "../common/utils/logger.util";
 import KnowledgeIngestionService from "../modules/knowledge/knowledge-ingestion.service";
 import { KnowledgeRepository, type Database } from "@repo/database";
+import { FilePrepareFactory } from "@repo/prepare/node";
 
 export async function consumeQueue(batch: MessageBatch, db: Database) {
   const repository = new KnowledgeRepository(db);
-  const ingestionService = new KnowledgeIngestionService(repository);
+  const loaderFactory = new FilePrepareFactory();
+  const ingestionService = new KnowledgeIngestionService(
+    repository,
+    loaderFactory,
+  );
 
   logger.info(
     { queue: batch.queue, count: batch.messages.length },

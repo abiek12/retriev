@@ -2,9 +2,13 @@ import { KnowledgeIngestionJob } from "@repo/shared";
 import { IKnowledgeIngestion } from "./types/knowledge-ingestion.interface";
 import { IKnowledgeRepository } from "@repo/database";
 import { logger } from "../../common/utils/logger.util";
+import { FileType, type IFileLoaderFactory } from "@repo/prepare";
 
 class KnowledgeIngestionService implements IKnowledgeIngestion {
-  constructor(private readonly repository: IKnowledgeRepository) {}
+  constructor(
+    private readonly repository: IKnowledgeRepository,
+    private readonly loaderFactory: IFileLoaderFactory,
+  ) {}
 
   async process(job: KnowledgeIngestionJob): Promise<void> {
     // 1. Fetch the knowledge base and its source using knowledgeBaseId + userId.
@@ -31,8 +35,33 @@ class KnowledgeIngestionService implements IKnowledgeIngestion {
 
     // 4. Select the loader based on the knowledge type.
     //    Text: use source.content. File: download and extract its text.
-
     // 5. Normalize the extracted text and reject empty content.
+    let content: string;
+    if (existingKnowledgeBase.type === "text") {
+      const loader = this.loaderFactory.createFileLoader(FileType.TEXT);
+      content = await loader.load(existingKnowledgeBase.source.content);
+    } else {
+      // FileSource has storageUrl and mimeType, not content.
+      if (existingKnowledgeBase.source.mimeType !== "application/pdf") {
+        throw new Error(
+          `Unsupported file type: ${existingKnowledgeBase.source.mimeType ?? "unknown"}`,
+        );
+      }
+
+      const loader = this.loaderFactory.createFileLoader(FileType.PDF);
+      const response = await fetch(existingKnowledgeBase.source.storageUrl);
+      if (!response.ok) {
+        throw new Error(
+          `Failed to download knowledge file: ${response.status} ${response.statusText}`,
+        );
+      }
+
+      const blob = await response.blob();
+      content = await loader.load(blob);
+    }
+    if (!content.trim()) {
+      throw new Error("Extracted content is empty");
+    }
 
     // 6. Split the text into chunks with overlap and attach metadata.
 
