@@ -2,12 +2,17 @@ import { KnowledgeIngestionJob } from "@repo/shared";
 import { IKnowledgeIngestion } from "./types/knowledge-ingestion.interface";
 import { IKnowledgeRepository } from "@repo/database";
 import { logger } from "../../common/utils/logger.util";
-import { FileType, type IFileLoaderFactory } from "@repo/prepare";
+import {
+  FileType,
+  type IFileLoaderFactory,
+  type IRecursiveCharacterChunker,
+} from "@repo/prepare";
 
 class KnowledgeIngestionService implements IKnowledgeIngestion {
   constructor(
     private readonly repository: IKnowledgeRepository,
     private readonly loaderFactory: IFileLoaderFactory,
+    private readonly chunker: IRecursiveCharacterChunker,
   ) {}
 
   async process(job: KnowledgeIngestionJob): Promise<void> {
@@ -64,6 +69,10 @@ class KnowledgeIngestionService implements IKnowledgeIngestion {
     }
 
     // 6. Split the text into chunks with overlap and attach metadata.
+    const chunks = await this.chunker.textSplitter(content);
+    if (chunks.length === 0) {
+      throw new Error("Extracted content did not produce any chunks");
+    }
 
     // 7. Generate embeddings in batches.
 
