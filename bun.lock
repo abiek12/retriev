@@ -36,6 +36,7 @@
         "@repo/database": "workspace:*",
         "@repo/embeddings": "workspace:*",
         "@repo/prepare": "workspace:*",
+        "@repo/security": "workspace:*",
         "@repo/shared": "workspace:*",
         "better-auth": "^1.7.0-rc.4",
         "cloudflare": "^7.3.0",
@@ -106,6 +107,7 @@
         "@repo/database": "workspace:*",
         "@repo/embeddings": "workspace:*",
         "@repo/prepare": "workspace:*",
+        "@repo/security": "workspace:*",
         "@repo/shared": "workspace:*",
         "drizzle-orm": "1.0.0-rc.4",
         "hono": "4.13.23",
@@ -164,12 +166,11 @@
       },
     },
     "packages/security": {
-      "name": "security",
+      "name": "@repo/security",
+      "version": "0.0.1",
       "devDependencies": {
-        "@types/bun": "latest",
-      },
-      "peerDependencies": {
-        "typescript": "^5",
+        "@repo/typescript-config": "workspace:*",
+        "typescript": "^5.x",
       },
     },
     "packages/shared": {
@@ -546,6 +547,8 @@
     "@repo/eslint-config": ["@repo/eslint-config@workspace:packages/eslint-config"],
 
     "@repo/prepare": ["@repo/prepare@workspace:packages/prepare"],
+
+    "@repo/security": ["@repo/security@workspace:packages/security"],
 
     "@repo/shared": ["@repo/shared@workspace:packages/shared"],
 

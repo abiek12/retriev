@@ -7,7 +7,8 @@ import {
   RotateApiKeyResponseDto,
 } from "@repo/shared";
 import { HTTPException } from "hono/http-exception";
-import { encrypt } from "@/infrastructure/security";
+import { encrypt } from "@repo/security";
+import { env } from "@/config/env";
 import { BaseService } from "@/core/services";
 import type {
   ApiKeyProvider,
@@ -47,7 +48,7 @@ class ApiKeyService
         provider: data.provider,
         type: data.type,
         model: data.model,
-        encryptedKey: encrypt(data.apiKey),
+        encryptedKey: await encrypt(data.apiKey, env.encryptionKey),
         isPlatform: false,
       });
     } catch (error) {
@@ -92,7 +93,7 @@ class ApiKeyService
     await this.validateKey(existing.provider, data.apiKey);
 
     const record = await this.repository.update(id, userId, {
-      encryptedKey: encrypt(data.apiKey),
+      encryptedKey: await encrypt(data.apiKey, env.encryptionKey),
     });
 
     if (!record) {

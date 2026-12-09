@@ -18,6 +18,7 @@
     "@repo/database": "workspace:*",
     "@repo/embeddings": "workspace:*",
     "@repo/prepare": "workspace:*",
+    "@repo/security": "workspace:*",
     "@repo/shared": "workspace:*",
     "better-auth": "^1.7.0-rc.4",
     "cloudflare": "^7.3.0",

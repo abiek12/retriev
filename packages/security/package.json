@@ -1,11 +1,16 @@
 {
-  "name": "security",
-  "module": "index.ts",
+  "name": "@repo/security",
+  "version": "0.0.1",
+  "private": true,
   "type": "module",
-  "devDependencies": {
-    "@types/bun": "latest"
+  "exports": {
+    ".": "./src/index.ts"
   },
-  "peerDependencies": {
-    "typescript": "^5"
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "typescript": "^5.x"
   }
 }

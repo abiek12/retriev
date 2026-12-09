@@ -1,7 +1,7 @@
 import { logger } from "@/common/utils";
 import { db } from "../database";
 import { userApiKey } from "@repo/database";
-import { encrypt } from "../security";
+import { encrypt } from "@repo/security";
 import { env } from "@/config/env";
 import { and, eq } from "drizzle-orm";
 
@@ -28,7 +28,7 @@ export const seedPlatformApiKeys = async (): Promise<void> => {
       title: "Retriev Platform Groq",
       userId: null,
       provider: "groq",
-      encryptedKey: encrypt(env.groqApiKey),
+      encryptedKey: await encrypt(env.groqApiKey, env.encryptionKey),
       type: "text",
       model: "llama-3.1-8b-instant",
       isPlatform: true,

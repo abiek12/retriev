@@ -15,7 +15,7 @@ mock.module("@/config/env", () => ({
   env: { encryptionKey: "test-only-encryption-secret" },
 }));
 const { default: ApiKeyService } = await import("./api-key.service");
-const { decrypt } = await import("@/infrastructure/security");
+const { decrypt } = await import("@repo/security");
 
 const record: ApiKey = {
   id: "key-id",
@@ -97,7 +97,9 @@ describe("API-key validation before persistence", () => {
     expect(validate).toHaveBeenCalledWith("new-test-key");
     const saved = repository.create.mock.calls[0]![0];
     expect(saved.encryptedKey).not.toBe(payload.apiKey);
-    expect(decrypt(saved.encryptedKey)).toBe(payload.apiKey);
+    expect(
+      await decrypt(saved.encryptedKey, "test-only-encryption-secret"),
+    ).toBe(payload.apiKey);
   });
 
   for (const [reason, status] of [
@@ -138,7 +140,9 @@ describe("API-key validation before persistence", () => {
     expect(repository.findById).toHaveBeenCalledWith(record.id, "user-id");
     expect(resolve).toHaveBeenCalledWith("openrouter");
     const saved = repository.update.mock.calls[0]![2];
-    expect(decrypt(saved.encryptedKey!)).toBe("new-test-key");
+    expect(
+      await decrypt(saved.encryptedKey!, "test-only-encryption-secret"),
+    ).toBe("new-test-key");
     expect(Object.keys(saved)).toEqual(["encryptedKey"]);
   });
 

@@ -3,6 +3,7 @@ import { logger } from "../common/utils/logger.util";
 
 export const envSchema = z.object({
   DATABASE_URL: z.string().min(1),
+  ENCRYPTION_KEY: z.string().min(1),
 });
 
 // Pass Cloudflare's bindings from the fetch or queue handler.
@@ -28,6 +29,7 @@ export const createEnv = (bindings: unknown) => {
 
   return {
     databaseUrl: parsedEnv.data.DATABASE_URL,
+    encryptionKey: parsedEnv.data.ENCRYPTION_KEY,
   };
 };
 
