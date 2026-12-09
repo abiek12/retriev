@@ -9,7 +9,7 @@ import {
 
 export async function consumeQueue(batch: MessageBatch, db: Database) {
   const repository = new KnowledgeRepository(db);
-  const loaderFactory = new FilePrepareFactory();
+  const contentLoader = new FilePrepareFactory();
 
   const chunkSize = 1000;
   const chunkOverlap = 150;
@@ -17,7 +17,7 @@ export async function consumeQueue(batch: MessageBatch, db: Database) {
 
   const ingestionService = new KnowledgeIngestionService(
     repository,
-    loaderFactory,
+    contentLoader,
     chunker,
   );
 

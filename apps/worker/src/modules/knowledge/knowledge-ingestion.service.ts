@@ -11,7 +11,7 @@ import {
 class KnowledgeIngestionService implements IKnowledgeIngestion {
   constructor(
     private readonly repository: IKnowledgeRepository,
-    private readonly loaderFactory: IFileLoaderFactory,
+    private readonly contentLoader: IFileLoaderFactory,
     private readonly chunker: IRecursiveCharacterChunker,
   ) {}
 
@@ -43,7 +43,7 @@ class KnowledgeIngestionService implements IKnowledgeIngestion {
     // 5. Normalize the extracted text and reject empty content.
     let content: string;
     if (existingKnowledgeBase.type === "text") {
-      const loader = this.loaderFactory.createFileLoader(FileType.TEXT);
+      const loader = this.contentLoader.createFileLoader(FileType.TEXT);
       content = await loader.load(existingKnowledgeBase.source.content);
     } else {
       // FileSource has storageUrl and mimeType, not content.
@@ -53,7 +53,7 @@ class KnowledgeIngestionService implements IKnowledgeIngestion {
         );
       }
 
-      const loader = this.loaderFactory.createFileLoader(FileType.PDF);
+      const loader = this.contentLoader.createFileLoader(FileType.PDF);
       const response = await fetch(existingKnowledgeBase.source.storageUrl);
       if (!response.ok) {
         throw new Error(
@@ -75,6 +75,9 @@ class KnowledgeIngestionService implements IKnowledgeIngestion {
     }
 
     // 7. Generate embeddings in batches.
+    //    - Fetch user's embedding config
+    //    - Decrypt the api key
+    //    - Batch generate embeddings
 
     // 8. Upsert vectors using deterministic IDs so retries do not duplicate them.
     //    Include userId, knowledgeBaseId, chunkIndex, and chunk text in metadata.
