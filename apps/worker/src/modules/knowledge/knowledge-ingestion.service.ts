@@ -9,6 +9,7 @@ import {
 } from "@repo/prepare";
 import { decrypt } from "@repo/security";
 import type { Env } from "../../config/env";
+import { EmbeddingProvider, EmbeddingFactory } from "@repo/embeddings";
 
 class KnowledgeIngestionService implements IKnowledgeIngestion {
   constructor(
@@ -52,6 +53,9 @@ class KnowledgeIngestionService implements IKnowledgeIngestion {
     } else {
       // FileSource has storageUrl and mimeType, not content.
       if (existingKnowledgeBase.source.mimeType !== "application/pdf") {
+        logger.error(
+          `Unsupported file type: ${existingKnowledgeBase.source.mimeType ?? "unknown"}`,
+        );
         throw new Error(
           `Unsupported file type: ${existingKnowledgeBase.source.mimeType ?? "unknown"}`,
         );
@@ -60,6 +64,9 @@ class KnowledgeIngestionService implements IKnowledgeIngestion {
       const loader = this.contentLoader.createFileLoader(FileType.PDF);
       const response = await fetch(existingKnowledgeBase.source.storageUrl);
       if (!response.ok) {
+        logger.error(
+          `Failed to download knowledge file: ${response.status} ${response.statusText}`,
+        );
         throw new Error(
           `Failed to download knowledge file: ${response.status} ${response.statusText}`,
         );
@@ -69,37 +76,85 @@ class KnowledgeIngestionService implements IKnowledgeIngestion {
       content = await loader.load(blob);
     }
     if (!content.trim()) {
+      logger.error("Extracted content is empty");
       throw new Error("Extracted content is empty");
     }
 
     // 6. Split the text into chunks with overlap and attach metadata.
     const chunks = await this.chunker.textSplitter(content);
     if (chunks.length === 0) {
+      logger.error("Extracted content did not produce any chunks");
       throw new Error("Extracted content did not produce any chunks");
     }
 
     // 7. Generate embeddings in batches.
-    //    - Fetch user's embedding config
+    // - Fetch user's embedding config
     const embeddingConfig = await this.apiKeyRepository.findByType(
       userId,
       "embedding",
     );
     if (!embeddingConfig) {
+      logger.error("No embedding configuration found for this user");
       throw new Error("No embedding configuration found for this user");
     }
-    //    - Decrypt the api key
+    // - Decrypt the api key
     const decryptedApiKey = await decrypt(
       embeddingConfig.encryptedKey,
       this.env.encryptionKey,
     );
     if (!decryptedApiKey.trim()) {
+      logger.error("Decrypted embedding API key is empty");
       throw new Error("Decrypted embedding API key is empty");
     }
 
-    //    - Batch generate embeddings
+    // - Embedding provider
+    if (embeddingConfig.provider !== EmbeddingProvider.OPENAI) {
+      logger.error("Only OpenAI embeddings are currently supported");
+      throw new Error("Only OpenAI embeddings are currently supported");
+    }
 
-    // 8. Upsert vectors using deterministic IDs so retries do not duplicate them.
-    //    Include userId, knowledgeBaseId, chunkIndex, and chunk text in metadata.
+    const embeddingProvider = EmbeddingFactory.create(
+      EmbeddingProvider.OPENAI,
+      {
+        apiKey: decryptedApiKey,
+        model: embeddingConfig.model,
+      },
+    );
+
+    // - Batch generate embeddings
+    const batchSize = 100;
+    let start = 0;
+    while (start < chunks.length) {
+      const end = Math.min(start + batchSize, chunks.length);
+      const batch = chunks.slice(start, end);
+
+      let vectors: number[][];
+      try {
+        vectors = await embeddingProvider.embedChunks(batch);
+        if (vectors.length !== batch.length) {
+          throw new Error("Embedding count does not match chunk count");
+        }
+      } catch (error) {
+        logger.error(
+          { err: error, jobId: job.jobId, knowledgeBaseId, start, end },
+          "Failed to embed chunks",
+        );
+        throw error;
+      }
+
+      try {
+        // 8. Upsert vectors using deterministic IDs so retries do not duplicate them.
+        // -  Include userId, knowledgeBaseId, chunkIndex, and chunk text in metadata.
+      } catch (error) {
+        logger.error(
+          { err: error, jobId: job.jobId, knowledgeBaseId, start, end },
+          "Failed to upsert vectors",
+        );
+        throw error;
+      }
+
+      start = end;
+    }
 
     // 9. Update status to "ready" only after all vectors are stored successfully.
 
