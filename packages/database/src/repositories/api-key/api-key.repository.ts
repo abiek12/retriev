@@ -108,7 +108,7 @@ export class ApiKeyRepository
     return Boolean(record);
   };
 
-  findTypeConflict = async (
+  findByType = async (
     userId: string,
     type: ApiKey["type"],
   ): Promise<ApiKey | null> => {

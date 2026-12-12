@@ -1,7 +1,11 @@
 import { knowledgeIngestionJobSchema } from "@repo/shared";
 import { logger } from "../common/utils/logger.util";
 import KnowledgeIngestionService from "../modules/knowledge/knowledge-ingestion.service";
-import { KnowledgeRepository, type Database } from "@repo/database";
+import {
+  ApiKeyRepository,
+  KnowledgeRepository,
+  type Database,
+} from "@repo/database";
 import {
   FilePrepareFactory,
   RecursiveCharacterChunker,
@@ -9,6 +13,7 @@ import {
 
 export async function consumeQueue(batch: MessageBatch, db: Database) {
   const repository = new KnowledgeRepository(db);
+  const apiKeyRepository = new ApiKeyRepository(db);
   const contentLoader = new FilePrepareFactory();
 
   const chunkSize = 1000;
@@ -19,6 +24,7 @@ export async function consumeQueue(batch: MessageBatch, db: Database) {
     repository,
     contentLoader,
     chunker,
+    apiKeyRepository,
   );
 
   logger.info(

@@ -1,6 +1,6 @@
 import { KnowledgeIngestionJob } from "@repo/shared";
 import { IKnowledgeIngestion } from "./types/knowledge-ingestion.interface";
-import { IKnowledgeRepository } from "@repo/database";
+import type { IApiKeyRepository, IKnowledgeRepository } from "@repo/database";
 import { logger } from "../../common/utils/logger.util";
 import {
   FileType,
@@ -13,6 +13,7 @@ class KnowledgeIngestionService implements IKnowledgeIngestion {
     private readonly repository: IKnowledgeRepository,
     private readonly contentLoader: IFileLoaderFactory,
     private readonly chunker: IRecursiveCharacterChunker,
+    private readonly apiKeyRepository: IApiKeyRepository,
   ) {}
 
   async process(job: KnowledgeIngestionJob): Promise<void> {
@@ -76,6 +77,13 @@ class KnowledgeIngestionService implements IKnowledgeIngestion {
 
     // 7. Generate embeddings in batches.
     //    - Fetch user's embedding config
+    const embeddingConfig = await this.apiKeyRepository.findByType(
+      userId,
+      "embedding",
+    );
+    if (!embeddingConfig) {
+      throw new Error("No embedding configuration found for this user");
+    }
     //    - Decrypt the api key
     //    - Batch generate embeddings
 

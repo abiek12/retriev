@@ -32,7 +32,7 @@ class ApiKeyService
     userId: string,
     data: CreateApiKeyRequestDto,
   ): Promise<CreateApiKeyResponseDto> => {
-    const existing = await this.repository.findTypeConflict(userId, data.type);
+    const existing = await this.repository.findByType(userId, data.type);
 
     if (existing) {
       throw new HTTPException(409, {

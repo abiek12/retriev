@@ -39,7 +39,7 @@ const payload = {
 function setup(result: ApiKeyValidationResult = { valid: true }) {
   const repository = {
     database: {} as IApiKeyRepository["database"],
-    findTypeConflict: mock(async (): Promise<ApiKey | null> => null),
+    findByType: mock(async (): Promise<ApiKey | null> => null),
     findById: mock(async (): Promise<ApiKey | null> => ({ ...record })),
     create: mock<IApiKeyRepository["create"]>(async () => ({ id: record.id })),
     update: mock(
@@ -159,7 +159,7 @@ describe("API-key validation before persistence", () => {
 
   test("duplicate key types are rejected before provider validation", async () => {
     const { service, repository, resolve } = setup();
-    repository.findTypeConflict.mockResolvedValue(record);
+    repository.findByType.mockResolvedValue(record);
     await expectHttpError(service.create("user-id", payload), 409);
     expect(resolve).not.toHaveBeenCalled();
     expect(repository.create).not.toHaveBeenCalled();

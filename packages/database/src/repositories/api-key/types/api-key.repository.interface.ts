@@ -24,8 +24,5 @@ export interface IApiKeyRepository extends IBaseRepository {
 
   delete: (id: string, userId: string) => Promise<boolean>;
 
-  findTypeConflict: (
-    userId: string,
-    type: ApiKey["type"],
-  ) => Promise<ApiKey | null>;
+  findByType: (userId: string, type: ApiKey["type"]) => Promise<ApiKey | null>;
 }
