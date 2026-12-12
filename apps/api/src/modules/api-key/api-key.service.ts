@@ -14,7 +14,8 @@ import type {
   ApiKeyProvider,
   ApiKeyValidatorResolver,
 } from "@/core/ports/api-key-validator.interface";
-import { ApiKey, IApiKeyRepository, IApiKeyService } from "./types";
+import type { ApiKey, IApiKeyRepository } from "@repo/database";
+import type { IApiKeyService } from "./types";
 
 class ApiKeyService
   extends BaseService<IApiKeyRepository>

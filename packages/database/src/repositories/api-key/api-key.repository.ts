@@ -1,10 +1,18 @@
-import { userApiKey } from "@repo/database";
+import { userApiKey } from "../../schema";
 import { and, count, desc, eq, or } from "drizzle-orm";
-import { BaseRepository } from "@/core/repositories";
-import { ApiKey, ApiKeyListQuery, ApiKeyListResult, NewApiKey } from "./types";
-import { IApiKeyRepository } from "./types/api-key.repository.interface";
+import { BaseRepository } from "../base";
+import type {
+  ApiKey,
+  ApiKeyListQuery,
+  ApiKeyListResult,
+  IApiKeyRepository,
+  NewApiKey,
+} from "./types";
 
-class ApiKeyRepository extends BaseRepository implements IApiKeyRepository {
+export class ApiKeyRepository
+  extends BaseRepository
+  implements IApiKeyRepository
+{
   create = async (data: NewApiKey): Promise<Pick<ApiKey, "id">> => {
     const [record] = await this.database
       .insert(userApiKey)

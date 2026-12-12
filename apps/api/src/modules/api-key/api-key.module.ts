@@ -1,6 +1,6 @@
 import { db } from "@/infrastructure/database";
 import ApiKeyController from "./api-key.controller";
-import ApiKeyRepository from "./api-key.repository";
+import { ApiKeyRepository } from "@repo/database";
 import ApiKeyService from "./api-key.service";
 import { ApiKeyValidatorFactory } from "@/infrastructure/api-key-validation/api-key-validator.factory";
 

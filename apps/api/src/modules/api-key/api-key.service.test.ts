@@ -8,7 +8,7 @@ import {
   createApiKeyRequestSchema,
   rotateApiKeyRequestSchema,
 } from "@repo/shared";
-import type { ApiKey, IApiKeyRepository, NewApiKey } from "./types";
+import type { ApiKey, IApiKeyRepository, NewApiKey } from "@repo/database";
 
 // Exercise the real encryption helper without loading application credentials.
 mock.module("@/config/env", () => ({

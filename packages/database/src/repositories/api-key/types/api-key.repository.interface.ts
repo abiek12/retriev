@@ -1,6 +1,10 @@
-import { IBaseRepository } from "@/core/repositories";
-import { NewApiKey, ApiKey } from "./api-key.types";
-import { ApiKeyListQuery, ApiKeyListResult } from "./api-key.types";
+import type { IBaseRepository } from "../../base";
+import type {
+  NewApiKey,
+  ApiKey,
+  ApiKeyListQuery,
+  ApiKeyListResult,
+} from "./api-key.types";
 
 export interface IApiKeyRepository extends IBaseRepository {
   create: (data: NewApiKey) => Promise<Pick<ApiKey, "id">>;
