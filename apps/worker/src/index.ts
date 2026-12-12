@@ -35,7 +35,7 @@ export default {
     const { db, client } = createWorkerDatabase(env);
 
     try {
-      await consumeQueue(batch, db);
+      await consumeQueue(batch, db, env);
     } finally {
       await client.end();
     }

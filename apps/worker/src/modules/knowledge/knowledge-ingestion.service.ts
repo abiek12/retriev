@@ -7,6 +7,8 @@ import {
   type IFileLoaderFactory,
   type IRecursiveCharacterChunker,
 } from "@repo/prepare";
+import { decrypt } from "@repo/security";
+import type { Env } from "../../config/env";
 
 class KnowledgeIngestionService implements IKnowledgeIngestion {
   constructor(
@@ -14,6 +16,7 @@ class KnowledgeIngestionService implements IKnowledgeIngestion {
     private readonly contentLoader: IFileLoaderFactory,
     private readonly chunker: IRecursiveCharacterChunker,
     private readonly apiKeyRepository: IApiKeyRepository,
+    private readonly env: Pick<Env, "encryptionKey">,
   ) {}
 
   async process(job: KnowledgeIngestionJob): Promise<void> {
@@ -85,6 +88,14 @@ class KnowledgeIngestionService implements IKnowledgeIngestion {
       throw new Error("No embedding configuration found for this user");
     }
     //    - Decrypt the api key
+    const decryptedApiKey = await decrypt(
+      embeddingConfig.encryptedKey,
+      this.env.encryptionKey,
+    );
+    if (!decryptedApiKey.trim()) {
+      throw new Error("Decrypted embedding API key is empty");
+    }
+
     //    - Batch generate embeddings
 
     // 8. Upsert vectors using deterministic IDs so retries do not duplicate them.

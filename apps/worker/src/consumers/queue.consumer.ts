@@ -10,8 +10,13 @@ import {
   FilePrepareFactory,
   RecursiveCharacterChunker,
 } from "@repo/prepare/node";
+import type { Env } from "../config/env";
 
-export async function consumeQueue(batch: MessageBatch, db: Database) {
+export async function consumeQueue(
+  batch: MessageBatch,
+  db: Database,
+  env: Env,
+) {
   const repository = new KnowledgeRepository(db);
   const apiKeyRepository = new ApiKeyRepository(db);
   const contentLoader = new FilePrepareFactory();
@@ -25,6 +30,7 @@ export async function consumeQueue(batch: MessageBatch, db: Database) {
     contentLoader,
     chunker,
     apiKeyRepository,
+    env,
   );
 
   logger.info(

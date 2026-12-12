@@ -18,7 +18,7 @@ const fromBase64 = (value: string): Uint8Array => {
 
 const deriveKey = async (
   secret: string,
-  usage: KeyUsage[],
+  usage: ("encrypt" | "decrypt")[],
 ): Promise<CryptoKey> => {
   if (!secret) {
     throw new Error("Encryption key is required");
