@@ -4,6 +4,11 @@ import { logger } from "../common/utils/logger.util";
 export const envSchema = z.object({
   DATABASE_URL: z.string().min(1),
   ENCRYPTION_KEY: z.string().min(1),
+  CLOUDFLARE_QUEUE_ID: z.string().min(1),
+  CLOUDFLARE_QUEUE_API_TOKEN: z.string().min(1),
+  CLOUDFLARE_ACCOUNT_ID: z.string().min(1),
+  PINECONE_API_KEY: z.string().min(1),
+  PINECONE_INDEX: z.string().min(1),
 });
 
 // Pass Cloudflare's bindings from the fetch or queue handler.
@@ -30,6 +35,11 @@ export const createEnv = (bindings: unknown) => {
   return {
     databaseUrl: parsedEnv.data.DATABASE_URL,
     encryptionKey: parsedEnv.data.ENCRYPTION_KEY,
+    cloudflareQueueId: parsedEnv.data.CLOUDFLARE_QUEUE_ID,
+    cloudflareQueueApiToken: parsedEnv.data.CLOUDFLARE_QUEUE_API_TOKEN,
+    cloudflareAccountId: parsedEnv.data.CLOUDFLARE_ACCOUNT_ID,
+    pineconeApiKey: parsedEnv.data.PINECONE_API_KEY,
+    pineconeIndex: parsedEnv.data.PINECONE_INDEX,
   };
 };
 
