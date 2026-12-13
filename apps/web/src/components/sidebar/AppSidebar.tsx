@@ -1,9 +1,9 @@
 import {
-  BarChart3,
+  // BarChart3,
   Bot,
   Database,
-  LayoutDashboard,
-  MessageSquare,
+  // LayoutDashboard,
+  // MessageSquare,
   PanelLeft,
   Puzzle,
   Settings,
@@ -17,11 +17,11 @@ import {
 } from "@/components/ui/tooltip";
 
 const navigation = [
-  {
-    label: "Dashboard",
-    icon: LayoutDashboard,
-    path: "/dashboard",
-  },
+  // {
+  //   label: "Dashboard",
+  //   icon: LayoutDashboard,
+  //   path: "/dashboard",
+  // },
   {
     label: "Agents",
     icon: Bot,
@@ -32,16 +32,16 @@ const navigation = [
     icon: Database,
     path: "/knowledge-base",
   },
-  {
-    label: "Conversations",
-    icon: MessageSquare,
-    path: "/conversations",
-  },
-  {
-    label: "Usage",
-    icon: BarChart3,
-    path: "/usage",
-  },
+  // {
+  //   label: "Conversations",
+  //   icon: MessageSquare,
+  //   path: "/conversations",
+  // },
+  // {
+  //   label: "Usage",
+  //   icon: BarChart3,
+  //   path: "/usage",
+  // },
   {
     label: "Integrations",
     icon: Puzzle,
