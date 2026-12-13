@@ -13,6 +13,7 @@
     "@repo/security": "workspace:*",
     "@repo/shared": "workspace:*",
     "@repo/vector-store": "workspace:*",
+    "@upstash/redis": "^1.41.1",
     "drizzle-orm": "1.0.0-rc.4",
     "hono": "4.13.23"
   },

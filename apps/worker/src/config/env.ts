@@ -9,6 +9,8 @@ export const envSchema = z.object({
   CLOUDFLARE_ACCOUNT_ID: z.string().min(1),
   PINECONE_API_KEY: z.string().min(1),
   PINECONE_INDEX: z.string().min(1),
+  UPSTASH_REDIS_REST_URL: z.string().min(1),
+  UPSTASH_REDIS_REST_TOKEN: z.string().min(1),
 });
 
 // Pass Cloudflare's bindings from the fetch or queue handler.
@@ -40,6 +42,8 @@ export const createEnv = (bindings: unknown) => {
     cloudflareAccountId: parsedEnv.data.CLOUDFLARE_ACCOUNT_ID,
     pineconeApiKey: parsedEnv.data.PINECONE_API_KEY,
     pineconeIndex: parsedEnv.data.PINECONE_INDEX,
+    upstashRedisRestUrl: parsedEnv.data.UPSTASH_REDIS_REST_URL,
+    upstashRedisRestToken: parsedEnv.data.UPSTASH_REDIS_REST_TOKEN,
   };
 };
 

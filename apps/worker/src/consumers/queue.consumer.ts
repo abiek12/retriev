@@ -12,6 +12,7 @@ import {
 } from "@repo/prepare/node";
 import type { Env } from "../config/env";
 import { VectorStoreFactory, VectorStoreProvider } from "@repo/vector-store";
+import { RedisCacheProvider } from "../infrastructure/cache";
 
 export async function consumeQueue(
   batch: MessageBatch,
@@ -29,6 +30,10 @@ export async function consumeQueue(
     apiKey: env.pineconeApiKey,
     indexName: env.pineconeIndex,
   });
+  const cacheProvider = new RedisCacheProvider({
+    url: env.upstashRedisRestUrl,
+    token: env.upstashRedisRestToken,
+  });
 
   const ingestionService = new KnowledgeIngestionService(
     repository,
@@ -37,6 +42,7 @@ export async function consumeQueue(
     apiKeyRepository,
     env,
     vectorStore,
+    cacheProvider,
   );
 
   logger.info(

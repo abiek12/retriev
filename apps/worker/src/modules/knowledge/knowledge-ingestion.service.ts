@@ -11,6 +11,8 @@ import { decrypt } from "@repo/security";
 import type { Env } from "../../config/env";
 import { EmbeddingProvider, EmbeddingFactory } from "@repo/embeddings";
 import type { IVectorStore } from "@repo/vector-store";
+import type { ICacheProvider } from "../../infrastructure/cache";
+import { createCacheKey } from "../../common/utils/cache-key.util";
 
 class KnowledgeIngestionService implements IKnowledgeIngestion {
   constructor(
@@ -20,6 +22,7 @@ class KnowledgeIngestionService implements IKnowledgeIngestion {
     private readonly apiKeyRepository: IApiKeyRepository,
     private readonly env: Pick<Env, "encryptionKey">,
     private readonly vectorStore: IVectorStore,
+    private readonly cacheProvider: ICacheProvider,
   ) {}
 
   async process(job: KnowledgeIngestionJob): Promise<void> {
@@ -37,8 +40,9 @@ class KnowledgeIngestionService implements IKnowledgeIngestion {
 
     // 2. Check whether this job needs processing.
     //    Skip deleted records and jobs that have already completed.
+    const cachePattern = createCacheKey("knowledge", userId, "*");
     if (existingKnowledgeBase.knowledge.status === "ready") {
-      logger.error("Knowledge base is already ready: Skipping!");
+      await this.cacheProvider.deleteByPattern(cachePattern);
       return;
     }
 
@@ -173,6 +177,7 @@ class KnowledgeIngestionService implements IKnowledgeIngestion {
     await this.repository.updateStatus(knowledgeBaseId, userId, "ready");
 
     // 10. Invalidate cached knowledge detail and list responses.
+    await this.cacheProvider.deleteByPattern(cachePattern);
 
     // On failure: record the error and rethrow retryable failures to the consumer.
     // Mark permanently failed jobs as "failed" when retries are exhausted.
