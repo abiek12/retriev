@@ -11,6 +11,7 @@ import {
   RecursiveCharacterChunker,
 } from "@repo/prepare/node";
 import type { Env } from "../config/env";
+import { VectorStoreFactory, VectorStoreProvider } from "@repo/vector-store";
 
 export async function consumeQueue(
   batch: MessageBatch,
@@ -24,6 +25,10 @@ export async function consumeQueue(
   const chunkSize = 1000;
   const chunkOverlap = 150;
   const chunker = new RecursiveCharacterChunker(chunkSize, chunkOverlap);
+  const vectorStore = VectorStoreFactory.create(VectorStoreProvider.PINECONE, {
+    apiKey: env.pineconeApiKey,
+    indexName: env.pineconeIndex,
+  });
 
   const ingestionService = new KnowledgeIngestionService(
     repository,
@@ -31,6 +36,7 @@ export async function consumeQueue(
     chunker,
     apiKeyRepository,
     env,
+    vectorStore,
   );
 
   logger.info(

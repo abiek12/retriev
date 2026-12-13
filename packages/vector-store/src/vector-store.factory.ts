@@ -1,27 +1,21 @@
-import { IVectorStore } from "./types/vector-store.interface";
+import type { IVectorStore } from "./types/vector-store.interface";
+import type { VectorStoreConfig } from "./types/vector-store.types";
 import { VectorStoreProvider } from "./types/vector-store.enum";
 import { PineconeStore } from "./providers/pinecone.store";
 import { MongoVectorStore } from "./providers/mongodb.store";
 
 export class VectorStoreFactory {
-  private static instance: IVectorStore;
-
-  static getInstance(provider: VectorStoreProvider): IVectorStore {
-    if (this.instance) {
-      return this.instance;
-    }
-
+  static create(
+    provider: VectorStoreProvider,
+    config: VectorStoreConfig,
+  ): IVectorStore {
     switch (provider) {
       case VectorStoreProvider.PINECONE:
-        this.instance = new PineconeStore();
-        break;
+        return new PineconeStore(config);
       case VectorStoreProvider.MONGODB:
-        this.instance = new MongoVectorStore();
-        break;
+        return new MongoVectorStore();
       default:
         throw new Error("Unsupported vector database");
     }
-
-    return this.instance;
   }
 }

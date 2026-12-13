@@ -10,6 +10,7 @@ import {
 import { decrypt } from "@repo/security";
 import type { Env } from "../../config/env";
 import { EmbeddingProvider, EmbeddingFactory } from "@repo/embeddings";
+import type { IVectorStore } from "@repo/vector-store";
 
 class KnowledgeIngestionService implements IKnowledgeIngestion {
   constructor(
@@ -18,6 +19,7 @@ class KnowledgeIngestionService implements IKnowledgeIngestion {
     private readonly chunker: IRecursiveCharacterChunker,
     private readonly apiKeyRepository: IApiKeyRepository,
     private readonly env: Pick<Env, "encryptionKey">,
+    private readonly vectorStore: IVectorStore,
   ) {}
 
   async process(job: KnowledgeIngestionJob): Promise<void> {
@@ -142,9 +144,20 @@ class KnowledgeIngestionService implements IKnowledgeIngestion {
         throw error;
       }
 
+      // 8. Upsert vectors using deterministic IDs so retries do not duplicate them.
+      // -  Include userId, knowledgeBaseId, chunkIndex, and chunk text in metadata.
       try {
-        // 8. Upsert vectors using deterministic IDs so retries do not duplicate them.
-        // -  Include userId, knowledgeBaseId, chunkIndex, and chunk text in metadata.
+        const records = vectors.map((values, index) => ({
+          id: `${knowledgeBaseId}:${start + index}`,
+          values,
+          metadata: {
+            userId,
+            knowledgeBaseId,
+            chunkIndex: start + index,
+            text: batch[index],
+          },
+        }));
+        await this.vectorStore.upsert(records, userId);
       } catch (error) {
         logger.error(
           { err: error, jobId: job.jobId, knowledgeBaseId, start, end },
