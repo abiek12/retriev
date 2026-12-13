@@ -102,7 +102,7 @@ const LoginForm = () => {
   };
 
   return (
-    <div className="w-full max-w-md min-w-md rounded-xl border bg-surface-container-lowest p-8 shadow-sm">
+    <div className="w-full min-w-0 max-w-md rounded-xl border bg-surface-container-lowest p-5 shadow-sm sm:p-8">
       {/* Header */}
       <div className="text-center mb-8">
         <h1 className="text-2xl font-semibold tracking-tight">Retriev</h1>
@@ -129,7 +129,7 @@ const LoginForm = () => {
                 autoComplete="email"
                 disabled={isLoading}
                 aria-invalid={fieldState.invalid}
-                className="p-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-0"
+                className="w-full min-w-0 p-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-0"
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -153,7 +153,7 @@ const LoginForm = () => {
                   autoComplete="current-password"
                   disabled={isLoading}
                   aria-invalid={fieldState.invalid}
-                  className="p-2 focus:outline-none"
+                  className="w-full min-w-0 p-2 pr-10 focus:outline-none"
                 />
                 <Tooltip>
                   <TooltipTrigger
@@ -185,7 +185,7 @@ const LoginForm = () => {
           )}
         />
 
-        <div className="flex items-center justify-between my-4">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 my-4">
           {/*Remember me*/}
           <Controller
             name="rememberMe"

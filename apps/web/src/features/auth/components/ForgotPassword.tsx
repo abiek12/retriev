@@ -49,7 +49,7 @@ export const ForgotPassword = () => {
   };
 
   return (
-    <div className="w-full max-w-md min-w-md rounded-xl border bg-surface-container-lowest p-8 shadow-sm">
+    <div className="w-full min-w-0 max-w-md rounded-xl border bg-surface-container-lowest p-5 shadow-sm sm:p-8">
       {/* Header */}
       <div className="text-center">
         <h1 className="text-2xl font-semibold tracking-tight">Retriev</h1>
@@ -85,7 +85,7 @@ export const ForgotPassword = () => {
                 autoComplete="email"
                 disabled={isLoading}
                 aria-invalid={fieldState.invalid}
-                className="p-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-0"
+                className="w-full min-w-0 p-2 border border-gray-300 rounded-sm focus:outline-none focus:ring-0"
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>

@@ -26,7 +26,7 @@ export const AuthLayout = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-6">
+    <div className="min-h-svh flex flex-col items-center justify-center px-4 py-6 sm:p-6">
       <Outlet />
     </div>
   );

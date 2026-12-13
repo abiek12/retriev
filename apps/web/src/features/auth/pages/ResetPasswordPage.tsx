@@ -2,7 +2,7 @@ import { ResetPassword } from "../components/ResetPassword";
 
 export const ResetPasswordPage = () => {
   return (
-    <div>
+    <div className="w-full max-w-md">
       <ResetPassword />
     </div>
   );

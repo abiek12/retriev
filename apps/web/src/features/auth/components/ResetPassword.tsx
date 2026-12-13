@@ -97,7 +97,7 @@ export const ResetPassword = () => {
   };
 
   return (
-    <div className="w-full max-w-md min-w-md rounded-xl border bg-surface-container-lowest p-8 shadow-sm">
+    <div className="w-full min-w-0 max-w-md rounded-xl border bg-surface-container-lowest p-5 shadow-sm sm:p-8">
       {/* Header */}
       <div className="text-center">
         <h1 className="text-2xl font-semibold tracking-tight">Retriev</h1>
@@ -134,7 +134,7 @@ export const ResetPassword = () => {
                   autoComplete="new-password"
                   disabled={isLoading}
                   aria-invalid={fieldState.invalid}
-                  className="p-2 focus:outline-none"
+                  className="w-full min-w-0 p-2 pr-10 focus:outline-none"
                 />
                 <Tooltip>
                   <TooltipTrigger
@@ -215,7 +215,7 @@ export const ResetPassword = () => {
                   autoComplete="new-password"
                   disabled={isLoading}
                   aria-invalid={fieldState.invalid}
-                  className="p-2 focus:outline-none"
+                  className="w-full min-w-0 p-2 pr-10 focus:outline-none"
                 />
                 <Tooltip>
                   <TooltipTrigger
