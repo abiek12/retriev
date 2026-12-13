@@ -14,6 +14,9 @@ import type { Env } from "../config/env";
 import { VectorStoreFactory, VectorStoreProvider } from "@repo/vector-store";
 import { RedisCacheProvider } from "../infrastructure/cache";
 
+// Keep aligned with max_retries in wrangler.jsonc.
+const MAX_RETRIES = 3;
+
 export async function consumeQueue(
   batch: MessageBatch,
   db: Database,
@@ -90,6 +93,22 @@ export async function consumeQueue(
         },
         "Failed to ingest knowledge base",
       );
+
+      if (message.attempts >= MAX_RETRIES + 1) {
+        try {
+          await ingestionService.handleFailure(job, error);
+        } catch (failureError) {
+          logger.error(
+            {
+              err: failureError,
+              jobId: job.jobId,
+              knowledgeBaseId: job.data.knowledgeBaseId,
+              userId: job.data.userId,
+            },
+            "Failed to record ingestion failure",
+          );
+        }
+      }
 
       message.retry({ delaySeconds: 60 });
     }

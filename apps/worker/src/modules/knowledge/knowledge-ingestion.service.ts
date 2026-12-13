@@ -179,12 +179,40 @@ class KnowledgeIngestionService implements IKnowledgeIngestion {
     // 10. Invalidate cached knowledge detail and list responses.
     await this.cacheProvider.deleteByPattern(cachePattern);
 
-    // On failure: record the error and rethrow retryable failures to the consumer.
-    // Mark permanently failed jobs as "failed" when retries are exhausted.
-    // The consumer acknowledges the message after process() succeeds.
+    logger.info(
+      { jobId: job.jobId, knowledgeBaseId, userId },
+      "Knowledge ingestion completed successfully",
+    );
+  }
 
-    console.log(job);
-    return Promise.resolve();
+  async handleFailure(
+    job: KnowledgeIngestionJob,
+    error: unknown,
+  ): Promise<void> {
+    const { knowledgeBaseId, userId } = job.data;
+    const existingKnowledgeBase = await this.repository.findById(
+      knowledgeBaseId,
+      userId,
+    );
+
+    if (!existingKnowledgeBase) return;
+
+    if (existingKnowledgeBase.knowledge.status !== "ready") {
+      await this.repository.updateStatus(
+        knowledgeBaseId,
+        userId,
+        "failed",
+        "Knowledge ingestion failed after all retry attempts.",
+      );
+      logger.error(
+        { err: error, jobId: job.jobId, knowledgeBaseId, userId },
+        "Knowledge ingestion retries exhausted",
+      );
+    }
+
+    await this.cacheProvider.deleteByPattern(
+      createCacheKey("knowledge", userId, "*"),
+    );
   }
 }
 
