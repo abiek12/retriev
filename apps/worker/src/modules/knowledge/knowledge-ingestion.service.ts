@@ -170,6 +170,7 @@ class KnowledgeIngestionService implements IKnowledgeIngestion {
     }
 
     // 9. Update status to "ready" only after all vectors are stored successfully.
+    await this.repository.updateStatus(knowledgeBaseId, userId, "ready");
 
     // 10. Invalidate cached knowledge detail and list responses.
 
