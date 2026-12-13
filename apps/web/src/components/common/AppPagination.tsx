@@ -51,7 +51,7 @@ export const AppPagination = ({
   const canGoNext = page < totalPages && !isFetching;
 
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
       {/* Results information */}
       <div className="text-sm text-muted-foreground">
         Showing{" "}
@@ -62,9 +62,9 @@ export const AppPagination = ({
       </div>
 
       {/* Controls */}
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 sm:justify-start">
         {/* Page size */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <span className="whitespace-nowrap text-sm text-muted-foreground">
             Rows per page
           </span>
@@ -91,7 +91,7 @@ export const AppPagination = ({
         </div>
 
         {/* Page navigation */}
-        <Pagination className="mx-0 w-auto">
+        <Pagination className="mx-0 w-auto shrink-0">
           <PaginationContent>
             <PaginationItem>
               <Tooltip>

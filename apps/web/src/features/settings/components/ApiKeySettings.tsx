@@ -96,7 +96,7 @@ export const ApiKeySettings = () => {
   return (
     <section
       aria-labelledby="api-keys-title"
-      className="rounded-xl border bg-card p-5 text-card-foreground shadow-xs sm:p-6"
+      className="rounded-xl border bg-card p-4 text-card-foreground shadow-xs sm:p-6"
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>

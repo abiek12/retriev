@@ -28,14 +28,14 @@ export const KnowledgeBasePage = () => {
   const pagination = data?.pagination;
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
+    <div className="flex min-h-full min-w-0 flex-col lg:h-full lg:min-h-0">
       {/* Header */}
-      <div className="mb-4 flex shrink-0 items-center justify-between">
-        <div className="flex flex-col gap-2">
-          <h1 className="text-3xl font-semibold tracking-tight">
+      <div className="mb-4 flex shrink-0 flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex min-w-0 flex-col gap-2">
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             Knowledge Bases
           </h1>
-          <p className="text-muted-foreground">
+          <p className="text-sm text-muted-foreground sm:text-base">
             Organise and manage the knowledge used by your AI agents.
           </p>
         </div>
@@ -59,7 +59,7 @@ export const KnowledgeBasePage = () => {
       </div>
 
       {/* Knowledge list container */}
-      <div className="min-h-0 flex-1 overflow-y-auto pr-4">
+      <div className="flex-1 lg:min-h-0 lg:overflow-y-auto lg:pr-4">
         {isError ? (
           <div
             role="alert"
@@ -113,7 +113,7 @@ export const KnowledgeBasePage = () => {
       </div>
 
       {!isError && pagination && pagination.total > 0 && (
-        <div className="mt-6 shrink-0 border-t pt-4">
+        <div className="mt-4 shrink-0 border-t pt-4 sm:mt-6">
           <AppPagination
             page={page}
             pageSize={pageSize}

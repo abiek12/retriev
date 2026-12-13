@@ -15,7 +15,7 @@ export const ProfileSettings = () => {
   return (
     <section
       aria-labelledby="profile-title"
-      className="rounded-xl border bg-card p-5 text-card-foreground shadow-xs sm:p-6"
+      className="rounded-xl border bg-card p-4 text-card-foreground shadow-xs sm:p-6"
     >
       <h2 id="profile-title" className="text-base font-semibold">
         Profile

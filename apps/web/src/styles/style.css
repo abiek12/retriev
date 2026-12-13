@@ -296,7 +296,7 @@
   }
 
   body {
-    @apply min-h-screen bg-surface text-on-surface;
+    @apply min-h-dvh bg-surface text-on-surface;
   }
 
   a[href],
@@ -306,7 +306,7 @@
   }
 
   #root {
-    @apply min-h-screen;
+    @apply min-h-dvh;
   }
 }
 

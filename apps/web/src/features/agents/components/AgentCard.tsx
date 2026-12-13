@@ -20,7 +20,7 @@ export const AgentCard = ({ agent, onEdit, onDelete }: AgentCardProps) => {
   const formattedDate = formatRelativeDate(agent.updatedAt);
 
   return (
-    <div className="group relative flex min-h-52 w-full flex-col rounded-lg border bg-card p-4 transition-colors hover:border-ring cursor-pointer">
+    <div className="group relative flex min-h-52 min-w-0 w-full flex-col rounded-lg border bg-card p-4 transition-colors hover:border-ring cursor-pointer">
       {/* Header */}
       <div className="flex items-center justify-between">
         {/* Agent icon */}
@@ -93,7 +93,7 @@ export const AgentCard = ({ agent, onEdit, onDelete }: AgentCardProps) => {
 
       {/* Details */}
       <div className="mt-4 flex flex-1 flex-col">
-        <h2 className="text-xl font-semibold tracking-tight cursor-pointer">
+        <h2 className="break-words text-xl font-semibold tracking-tight cursor-pointer">
           {agent.name}
         </h2>
 

@@ -32,7 +32,7 @@ export const KnowledgeCard = ({
   const formattedDate = formatRelativeDate(knowledgeBase.updatedAt);
 
   return (
-    <div className="group relative flex min-h-52 w-full flex-col rounded-lg border bg-card p-4 transition-colors hover:border-ring cursor-pointer">
+    <div className="group relative flex min-h-52 min-w-0 w-full flex-col rounded-lg border bg-card p-4 transition-colors hover:border-ring cursor-pointer">
       {/* Header */}
       <div className="flex items-center justify-between">
         {/* icon */}
@@ -100,7 +100,7 @@ export const KnowledgeCard = ({
 
       {/* body */}
       <div className="mt-5 flex flex-1 flex-col">
-        <h2 className="text-lg font-semibold tracking-tight cursor-pointer">
+        <h2 className="break-words text-lg font-semibold tracking-tight cursor-pointer">
           {knowledgeBase.title}
         </h2>
 
