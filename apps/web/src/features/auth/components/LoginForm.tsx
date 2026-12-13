@@ -41,7 +41,7 @@ const LoginForm = () => {
           email: data.email,
           password: data.password,
           rememberMe: data.rememberMe,
-          callbackURL: `${import.meta.env.VITE_CLIENT_URL}/dashboard?login=success`,
+          callbackURL: `${import.meta.env.VITE_CLIENT_URL}/agent?login=success`,
         },
         {
           onSuccess: (ctx) => {
@@ -82,7 +82,7 @@ const LoginForm = () => {
     try {
       const { error } = await authClient.signIn.social({
         provider,
-        callbackURL: `${import.meta.env.VITE_CLIENT_URL}/dashboard?login=success`,
+        callbackURL: `${import.meta.env.VITE_CLIENT_URL}/agent?login=success`,
       });
 
       if (error) {

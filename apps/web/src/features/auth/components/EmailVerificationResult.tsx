@@ -42,12 +42,12 @@ export const EmailVeificationResult = ({
         </p>
 
         {isAuthenticated ? (
-          <Link to="/dashboard">
+          <Link to="/agent">
             <Button
               disabled={status === "error" || status === "loading"}
               className="mt-8 w-full py-5 cursor-pointer"
             >
-              Continue to Dashboard
+              Continue to Agents
             </Button>
           </Link>
         ) : (

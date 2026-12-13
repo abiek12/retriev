@@ -65,11 +65,11 @@ export const AppSidebar = ({ collapsed, onToggle }: AppSidebarProps) => {
             onClick={onToggle}
             className="fixed inset-0 z-40 bg-black/30 lg:hidden"
           />
-          <div aria-hidden="true" className="w-16 shrink-0 lg:hidden" />
+          <div aria-hidden="true" className="w-14 shrink-0 lg:hidden" />
         </>
       )}
       <aside
-        className={`${collapsed ? "relative w-16 lg:w-16 lg:px-2" : "fixed inset-y-0 left-0 z-50 w-72 lg:static lg:inset-auto lg:z-auto lg:w-64 xl:w-2xs lg:px-4"} shrink-0 h-full flex flex-col bg-sidebar px-2 py-5 select-none border-r transition-[width] duration-200`}
+        className={`${collapsed ? "relative w-14 px-1 lg:w-16 lg:px-2" : "fixed inset-y-0 left-0 z-50 w-64 px-2 lg:static lg:inset-auto lg:z-auto lg:w-64 xl:w-2xs lg:px-4"} shrink-0 h-full flex flex-col bg-sidebar py-5 select-none border-r transition-[width] duration-200`}
       >
         <div
           className={`header flex items-center gap-2 w-full my-2 ${collapsed ? "justify-center" : "justify-between"}`}

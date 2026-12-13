@@ -45,7 +45,7 @@ const RegisterCard = () => {
         email: data.email,
         name: data.name,
         password: data.confirmPassword,
-        callbackURL: `${import.meta.env.VITE_CLIENT_URL}/dashboard`,
+        callbackURL: `${import.meta.env.VITE_CLIENT_URL}/agent`,
       });
 
       if (error) {
@@ -69,7 +69,7 @@ const RegisterCard = () => {
     try {
       const { error } = await authClient.signIn.social({
         provider,
-        callbackURL: `${import.meta.env.VITE_CLIENT_URL}/dashboard?login=success`,
+        callbackURL: `${import.meta.env.VITE_CLIENT_URL}/agent?login=success`,
       });
 
       if (error) {

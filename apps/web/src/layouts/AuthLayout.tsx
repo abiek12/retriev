@@ -17,12 +17,12 @@ export const AuthLayout = () => {
 
   // Verification callback must have a token.
   if (isEmailVerificationPage && !token) {
-    return <Navigate to={isAuthenticated ? "/dashboard" : "/login"} replace />;
+    return <Navigate to={isAuthenticated ? "/agent" : "/login"} replace />;
   }
 
   // Authenticated users should not access normal auth pages.
   if (isAuthenticated && !isEmailVerificationPage) {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to="/agent" replace />;
   }
 
   return (
