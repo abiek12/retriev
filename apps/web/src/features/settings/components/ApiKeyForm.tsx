@@ -63,6 +63,9 @@ export const ApiKeyForm = ({
   const [errors, setErrors] = useState<FormErrors>({});
   const [serverError, setServerError] = useState<string | null>(null);
   const submitting = useRef(false);
+  const availableProviders = apiKeyProviders.filter(
+    ({ value }) => type === "text" || value === "openai",
+  );
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -153,7 +156,7 @@ export const ApiKeyForm = ({
                 <SelectValue>{providerLabel(provider)}</SelectValue>
               </SelectTrigger>
               <SelectContent>
-                {apiKeyProviders.map(({ value, label }) => (
+                {availableProviders.map(({ value, label }) => (
                   <SelectItem key={value} value={value}>
                     {label}
                   </SelectItem>

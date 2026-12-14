@@ -18,12 +18,20 @@ const apiKeyTokenSchema = z
   );
 
 // 1. Create API key
-export const createApiKeyRequestSchema = z.object({
-  type: apiKeyTypeSchema,
-  provider: llmProviderSchema,
-  model: z.string().trim().min(1).max(150),
-  apiKey: apiKeyTokenSchema,
-});
+export const createApiKeyRequestSchema = z
+  .object({
+    type: apiKeyTypeSchema,
+    provider: llmProviderSchema,
+    model: z.string().trim().min(1).max(150),
+    apiKey: apiKeyTokenSchema,
+  })
+  .refine(
+    ({ type, provider }) => type !== "embedding" || provider === "openai",
+    {
+      path: ["provider"],
+      message: "Only OpenAI is currently supported for embeddings.",
+    },
+  );
 
 export const createApiKeyResponseSchema = z.object({
   id: z.string(),
