@@ -33,7 +33,7 @@ export const auth = betterAuth({
     requireEmailVerification: true,
     customSyntheticUser: ({ coreFields, additionalFields, id }) => ({
       ...coreFields,
-      role: "admin",
+      role: "user",
       banned: false,
       banReason: null,
       banExpires: null,
@@ -41,7 +41,7 @@ export const auth = betterAuth({
       id,
     }),
     revokeSessionsOnPasswordReset: true,
-    sendResetPassword: async ({ user, url, token }, request) => {
+    sendResetPassword: async ({ user, url, token }) => {
       logger.info("reset pwd invoked:");
       await emailService.sendPasswordResetEmail({
         email: user.email,
@@ -50,14 +50,14 @@ export const auth = betterAuth({
         token,
       });
     },
-    onPasswordReset: async ({ user }, request) => {
+    onPasswordReset: async ({ user }) => {
       logger.info(`Password for user ${user.email} has been reset.`);
     },
   },
   emailVerification: {
     sendOnSignUp: true,
     autoSignInAfterVerification: true,
-    sendVerificationEmail: async ({ user, url, token }, request) => {
+    sendVerificationEmail: async ({ user, url, token }) => {
       logger.info("Inoked verification mail!");
       await emailService.sendVerificationEmail({
         email: user.email,
@@ -84,7 +84,7 @@ export const auth = betterAuth({
       apiUrl: env.betterAuthDashUrl,
     }),
     admin({
-      defaultRole: "admin",
+      defaultRole: "user",
       adminRoles: ["admin"],
       adminUserIds: ["056b3733-6ffb-4340-beba-b87cbeb94c1f"],
       impersonationSessionDuration: 60 * 60 * 24,
