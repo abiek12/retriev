@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { FileText, Link, Text } from "lucide-react";
+import { FileText, KeyRound, Link, Text } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import {
   Controller,
   useForm,
@@ -31,6 +32,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
+import { useApiKeys } from "@/features/settings/hooks/useApiKeys";
 import {
   completeKnowledgeUpload,
   createKnowledge,
@@ -174,6 +176,12 @@ type FormProps = {
 };
 
 function CreateKnowledgeForm({ onClose, onSaved, onBusyChange }: FormProps) {
+  const navigate = useNavigate();
+  const keysQuery = useApiKeys();
+  const hasEmbeddingConfig = keysQuery.data?.data.some(
+    (key) =>
+      !key.isPlatform && key.type === "embedding" && key.provider === "openai",
+  );
   const [file, setFile] = useState<File | null>(null);
   const [submitError, setSubmitError] = useState<string>();
   const form = useForm<CreateKnowledgeRequestDto>({
@@ -211,6 +219,7 @@ function CreateKnowledgeForm({ onClose, onSaved, onBusyChange }: FormProps) {
 
   const submit = async (payload: CreateKnowledgeRequestDto) => {
     setSubmitError(undefined);
+    if (!keysQuery.isSuccess || !hasEmbeddingConfig) return;
     if (payload.type === "file" && !file) {
       form.setError("fileName", { message: "Choose a PDF or TXT file." });
       return;
@@ -237,10 +246,71 @@ function CreateKnowledgeForm({ onClose, onSaved, onBusyChange }: FormProps) {
       onClose();
     } catch (error) {
       setSubmitError(reportError(error));
+      if (isAxiosError(error) && error.response?.status === 409) {
+        await keysQuery.refetch();
+      }
     } finally {
       onBusyChange(false);
     }
   };
+
+  if (keysQuery.isPending || keysQuery.isError || !hasEmbeddingConfig) {
+    return (
+      <div className="flex flex-col gap-5">
+        {keysQuery.isPending ? (
+          <div
+            role="status"
+            className="flex items-center gap-2 py-4 text-sm text-muted-foreground"
+          >
+            <Spinner />
+            Checking embedding configuration…
+          </div>
+        ) : keysQuery.isError ? (
+          <ErrorMessage message="Could not check your embedding configuration. Please try again." />
+        ) : (
+          <div
+            role="alert"
+            className="rounded-lg border border-destructive/30 bg-destructive/5 p-4"
+          >
+            <p className="font-medium text-destructive">
+              Embedding API key required
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Configure an OpenAI embedding API key before adding knowledge.
+            </p>
+          </div>
+        )}
+        <DialogFooter>
+          <Button type="button" variant="outline" onClick={onClose}>
+            Cancel
+          </Button>
+          {keysQuery.isError ? (
+            <Button
+              type="button"
+              disabled={keysQuery.isFetching}
+              onClick={() => void keysQuery.refetch()}
+            >
+              {keysQuery.isFetching && <Spinner />}
+              Retry
+            </Button>
+          ) : !keysQuery.isPending ? (
+            <Button
+              type="button"
+              onClick={() => {
+                onClose();
+                navigate("/settings", {
+                  state: { openApiKeys: true, apiKeyType: "embedding" },
+                });
+              }}
+            >
+              <KeyRound aria-hidden="true" />
+              Configure embeddings
+            </Button>
+          ) : null}
+        </DialogFooter>
+      </div>
+    );
+  }
 
   return (
     <form

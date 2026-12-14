@@ -53,7 +53,9 @@ export const ApiKeySettings = () => {
 
   useEffect(() => {
     if (location.state?.openApiKeys) {
-      setModalType("text");
+      setModalType(
+        location.state.apiKeyType === "embedding" ? "embedding" : "text",
+      );
       navigate(
         {
           pathname: location.pathname,

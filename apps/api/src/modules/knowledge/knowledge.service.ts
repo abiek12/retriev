@@ -12,6 +12,7 @@ import {
 } from "@repo/shared";
 import { BaseService } from "../../core/services";
 import type {
+  IApiKeyRepository,
   IKnowledgeRepository,
   Knowledge,
   KnowledgeDetails,
@@ -38,6 +39,7 @@ class KnowledgeService
     repository: IKnowledgeRepository,
     cacheProvider: ICacheProvider,
     queueProvider: IQueueProvider,
+    private readonly apiKeyRepository: IApiKeyRepository,
   ) {
     super(repository);
     this.cacheProvider = cacheProvider;
@@ -48,6 +50,17 @@ class KnowledgeService
     userId: string,
     payload: CreateKnowledgeRequestDto,
   ): Promise<CreateKnowledgeResponseDto> => {
+    const embeddingConfig = await this.apiKeyRepository.findByType(
+      userId,
+      "embedding",
+    );
+    if (!embeddingConfig || embeddingConfig.provider !== "openai") {
+      throw new HTTPException(409, {
+        message:
+          "Configure an OpenAI embedding API key before adding knowledge.",
+      });
+    }
+
     let returnData: CreateKnowledgeResponseDto;
 
     // 1. Create knowledge base
