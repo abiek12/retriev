@@ -3,6 +3,8 @@ import ThemeProvider from "@/components/providers/ThemeProvider";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { routes } from "@/routes";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import { RouterProvider } from "react-router-dom";
 
 const App = () => {
@@ -18,6 +20,8 @@ const App = () => {
           <RouterProvider router={routes} />
         </TooltipProvider>
         <Toaster />
+        <Analytics />
+        <SpeedInsights />
       </ThemeProvider>
     </QueryProvider>
   );
