@@ -155,6 +155,14 @@
         "eslint-config-prettier": "^9.1.0",
       },
     },
+    "packages/object-storage": {
+      "name": "@repo/object-storage",
+      "version": "0.0.1",
+      "devDependencies": {
+        "@repo/typescript-config": "workspace:*",
+        "typescript": "^5.x",
+      },
+    },
     "packages/prepare": {
       "name": "@repo/prepare",
       "version": "0.0.1",
@@ -560,6 +568,8 @@
     "@repo/embeddings": ["@repo/embeddings@workspace:packages/embeddings"],
 
     "@repo/eslint-config": ["@repo/eslint-config@workspace:packages/eslint-config"],
+
+    "@repo/object-storage": ["@repo/object-storage@workspace:packages/object-storage"],
 
     "@repo/prepare": ["@repo/prepare@workspace:packages/prepare"],
 
