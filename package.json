@@ -1,5 +1,5 @@
 {
-  "name": "with-vite-react",
+  "name": "retriev",
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
     "@types/bun": "^1.3.14",
