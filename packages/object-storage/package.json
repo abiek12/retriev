@@ -12,5 +12,10 @@
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",
     "typescript": "^5.x"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1196.0",
+    "@aws-sdk/s3-request-presigner": "^3.1196.0",
+    "@smithy/fetch-http-handler": "^5.8.1"
   }
 }
